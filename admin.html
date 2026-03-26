@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Meu App - BarberSaaS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body style="padding: 10px; background-color: #121212;">
+
+    <div class="container" style="max-width: 100%; padding: 0;">
+
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 10px;">
+            <h1 style="font-size: 20px; margin: 0; text-align: left;">Olá, Chefe ✂️</h1>
+            <div style="display: flex; gap: 10px;">
+                <a href="index.html"
+                    style="font-size: 12px; color: var(--primary); text-decoration: none; border: 1px solid var(--primary); padding: 5px 10px; border-radius: 20px;">Ver
+                    Link</a>
+                <button onclick="fazerLogout()"
+                    style="font-size: 12px; color: #ef4444; background: transparent; border: 1px solid #ef4444; padding: 5px 10px; border-radius: 20px; cursor: pointer;">Sair</button>
+            </div>
+        </div>
+
+        <div id="dashboard-faturamento"
+            style="background: linear-gradient(135deg, #d4af37, #aa8a2e); color: black; padding: 25px 20px; border-radius: 15px; text-align: left; margin-bottom: 25px; box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);">
+            <span style="font-size: 12px; font-weight: bold; text-transform: uppercase; opacity: 0.8;">Faturamento de
+                Hoje</span>
+            <div id="total-valor" style="font-size: 38px; font-weight: 900; margin-top: 5px; letter-spacing: -1px;">R$
+                0,00</div>
+        </div>
+
+        <h2 style="font-size: 16px; color: #888; text-align: left; margin-bottom: 10px; padding-left: 10px;">📅 Próximos
+            Clientes</h2>
+        <div id="lista-agendamentos" style="margin-bottom: 30px;">
+            <p
+                style="text-align: center; color: #666; font-size: 14px; padding: 20px; background: #1a1a1a; border-radius: 10px;">
+                Nenhum agendamento para hoje.</p>
+        </div>
+
+        <hr style="border: 1px solid #222; margin: 30px 0;">
+
+        <h2 style="font-size: 16px; color: #888; text-align: left; margin-bottom: 15px; padding-left: 10px;">⚙️
+            Configurações do App</h2>
+
+        <section class="card-admin" style="padding: 15px; border-radius: 12px; margin-bottom: 15px;">
+            <h3 style="color: var(--primary); font-size: 15px; margin-top: 0;">📋 Cardápio de Serviços</h3>
+            <form id="form-admin-servicos">
+                <div class="grupo-input">
+                    <select id="select-novo-servico" required style="font-size: 16px; padding: 14px;">
+                        <option value="">Selecione um serviço...</option>
+                        <option value="Corte Clássico">Corte Clássico</option>
+                        <option value="Corte Degradê">Corte Degradê</option>
+                        <option value="Barba Simples">Barba Simples</option>
+                        <option value="Combo: Corte + Barba">Combo: Corte + Barba</option>
+                        <option value="outro">➕ Criar Serviço Personalizado...</option>
+                    </select>
+                </div>
+                <div class="grupo-input" id="div-servico-personalizado" style="display: none;">
+                    <input type="text" id="nome-servico-personalizado" placeholder="Nome do serviço"
+                        style="font-size: 16px; padding: 14px;">
+                </div>
+                <div class="grupo-input">
+                    <input type="number" id="preco-novo-servico" placeholder="Preço (Ex: 35.00)" step="0.01" required
+                        style="font-size: 16px; padding: 14px;">
+                </div>
+                <button type="submit" class="btn-admin" style="padding: 14px; font-size: 15px;">Salvar Serviço</button>
+            </form>
+            <ul id="lista-servicos-cadastrados" style="margin-top: 15px;"></ul>
+        </section>
+
+        <section class="card-admin" style="padding: 15px; border-radius: 12px; margin-bottom: 40px;">
+            <h3 style="color: var(--primary); font-size: 15px; margin-top: 0;">👥 Gerenciar Equipe</h3>
+            <form id="form-admin-barbeiros">
+                <div class="grupo-input">
+                    <input type="text" id="nome-barbeiro" placeholder="Nome do Profissional" required
+                        style="font-size: 16px; padding: 14px;">
+                </div>
+                <div class="grupo-input">
+                    <input type="text" id="whatsapp-barbeiro" placeholder="WhatsApp (DDD+Número)" required
+                        style="font-size: 16px; padding: 14px;">
+                </div>
+                <div class="grupo-input">
+                    <input type="text" id="horario-barbeiro" placeholder="Turno (Ex: 09:00 às 17:00)" required
+                        style="font-size: 16px; padding: 14px;">
+                </div>
+                <button type="submit" class="btn-admin" style="padding: 14px; font-size: 15px;">Adicionar
+                    Barbeiro</button>
+            </form>
+            <ul id="lista-barbeiros-cadastrados" style="margin-top: 15px;"></ul>
+        </section>
+
+    </div>
+
+    <div style="display:none;">
+        <form id="form-agendamento"></form>
+        <select id="servico"></select>
+        <select id="escolha-barbeiro"></select>
+        <div id="div-outro-servico"></div>
+        <input type="text" id="outro-servico">
+        <input type="text" id="nome"><input type="date" id="data"><input type="time" id="hora">
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+        // 1. Função do botão Sair
+        function fazerLogout() {
+            localStorage.removeItem('barbeiroLogado');
+            window.location.href = 'login.html';
+        }
+
+        // 2. Verifica se ele está logado antes de mostrar o painel
+        const logado = localStorage.getItem('barbeiroLogado');
+        if (!logado) {
+            window.location.href = 'login.html';
+        }
+
+        // 3. Verifica se o plano do cliente está pago e mostra AVISO se estiver perto de vencer
+        (function () {
+            const usuarioLogado = localStorage.getItem('usuarioLogado');
+            const clientes = JSON.parse(localStorage.getItem('clientesSaaS')) || [];
+            const meuPlano = clientes.find(c => c.usuario === usuarioLogado);
+
+            if (meuPlano) {
+                const dataHoje = new Date();
+                dataHoje.setHours(0, 0, 0, 0);
+
+                const dataVencimento = new Date(meuPlano.vencimento + 'T00:00:00');
+
+                const diferencaTempo = dataVencimento.getTime() - dataHoje.getTime();
+                const diasRestantes = Math.ceil(diferencaTempo / (1000 * 3600 * 24));
+                const dataFormatada = meuPlano.vencimento.split('-').reverse().join('/');
+
+                if (diasRestantes < 0) {
+                    document.body.innerHTML = `
+                        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background-color: #121212; color: white; text-align: center; padding: 20px;">
+                            <h1 style="font-size: 70px; margin: 0; color: #ef4444;">🔒</h1>
+                            <h2 style="margin-top: 15px; font-size: 24px;">Sistema Bloqueado</h2>
+                            <p style="color: #aaa; font-size: 16px;">Sua assinatura expirou no dia <strong style="color: #ef4444;">${dataFormatada}</strong>.</p>
+                            <a href="https://wa.me/5551981962819?text=Ol%C3%A1%2C%20preciso%20renovar%20a%20mensalidade%20da%20minha%20barbearia%20(${meuPlano.nome})!" style="background: #25d366; color: black; padding: 18px 20px; border-radius: 12px; text-decoration: none; font-weight: 900; width: 100%; max-width: 300px; text-transform: uppercase;">🟢 Renovar Assinatura</a>
+                            <button onclick="fazerLogout()" style="margin-top: 20px; background: transparent; border: 1px solid #ef4444; color: #ef4444; padding: 10px 20px; border-radius: 8px; cursor: pointer;">Sair da Conta</button>
+                        </div>
+                    `;
+                }
+                else if (diasRestantes <= 2) {
+                    let textoDias = diasRestantes === 0 ? "HOJE" : (diasRestantes === 1 ? "AMANHÃ" : "em 2 dias");
+
+                    const avisoDiv = document.createElement('div');
+                    avisoDiv.style.backgroundColor = '#f59e0b';
+                    avisoDiv.style.color = 'black';
+                    avisoDiv.style.padding = '15px';
+                    avisoDiv.style.borderRadius = '10px';
+                    avisoDiv.style.marginBottom = '20px';
+                    avisoDiv.style.fontWeight = 'bold';
+                    avisoDiv.style.textAlign = 'center';
+
+                    avisoDiv.innerHTML = `
+                        ⚠️ Atenção: Sua mensalidade vence ${textoDias} (${dataFormatada}).<br>
+                        <a href="https://wa.me/5551981962819?text=Ol%C3%A1%2C%20gostaria%20de%20renovar%20a%20mensalidade%20da%20minha%20barbearia%20(${meuPlano.nome})" target="_blank" style="display:inline-block; margin-top:10px; background:black; color:white; padding:8px 15px; border-radius:5px; text-decoration:none; font-size:12px;">Falar com o Suporte para Renovar</a>
+                    `;
+
+                    const container = document.querySelector('.container');
+                    container.insertBefore(avisoDiv, container.children[1]);
+                }
+            }
+        })();
+    </script>
+</body>
+
+</html>

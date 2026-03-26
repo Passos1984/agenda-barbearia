@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Painel do CEO - BarberSaaS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #4f46e5;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg-body: #f1f5f9;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-body);
+            padding: 40px;
+            margin: 0;
+            color: #334155;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+            margin-bottom: 35px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .input-control {
+            padding: 14px 18px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 15px;
+            transition: 0.2s;
+            background: #f8fafc;
+            font-weight: 500;
+        }
+
+        .input-control:focus {
+            border-color: var(--accent);
+            background: white;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        .btn {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(135deg, var(--accent), #6366f1);
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+            font-size: 15px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-wpp {
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .btn-wpp:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-edit,
+        .btn-reset,
+        .btn-delete {
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .btn-edit {
+            background: #fffbeb;
+            color: #b45309;
+            border: 1px solid #fde68a;
+        }
+
+        .btn-edit:hover {
+            background: #fde68a;
+            transform: translateY(-1px);
+        }
+
+        .btn-reset {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            margin-left: 8px;
+        }
+
+        .btn-reset:hover {
+            background: #dbeafe;
+            transform: translateY(-1px);
+        }
+
+        .btn-delete {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            margin-left: 8px;
+        }
+
+        .btn-delete:hover {
+            background: #fee2e2;
+            transform: translateY(-1px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 10px;
+        }
+
+        th {
+            background: #f8fafc;
+            padding: 18px 20px;
+            text-align: left;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #64748b;
+            font-weight: 700;
+            border-bottom: 2px solid #e2e8f0;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 20px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        tr:hover td {
+            background: #f8fafc;
+        }
+
+        .badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            background: #e0e7ff;
+            color: var(--accent);
+            border: 1px solid #c7d2fe;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+            <h1 style="color: var(--primary); margin: 0;">👑 Master Admin: Gestão BarberSaaS</h1>
+            <a href="admin.html" class="btn-wpp"
+                style="background: linear-gradient(135deg, #0f172a, #334155); box-shadow: none;">Ir para visão do
+                Barbeiro ✂️</a>
+        </div>
+
+        <div id="alerta-sistema"
+            style="display: none; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 16px 24px; border-radius: 12px; margin-bottom: 25px; font-weight: 700; font-size: 14px;">
+            Ação realizada com sucesso!
+        </div>
+
+        <div class="card">
+            <h3 style="margin-top: 0; color: var(--primary); font-size: 18px; margin-bottom: 20px;">➕ Cadastrar Nova
+                Barbearia (Cliente SaaS)</h3>
+            <form id="form-ceo" style="display: flex; gap: 15px; align-items: flex-end;">
+                <div style="flex: 1;">
+                    <label
+                        style="font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 8px; display: block;">Nome
+                        da Barbearia</label>
+                    <input type="text" id="nome_fantasia" class="input-control" required>
+                </div>
+                <div style="flex: 1;">
+                    <label
+                        style="font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 8px; display: block;">Login
+                        (Usuário)</label>
+                    <input type="text" id="usuario" class="input-control" placeholder="Ex: barbearia.vip" required>
+                </div>
+                <div style="flex: 1;">
+                    <label
+                        style="font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 8px; display: block;">Vencimento
+                        da Mensalidade</label>
+                    <input type="date" id="data_vencimento" class="input-control" required>
+                </div>
+                <button type="submit" class="btn">🚀 Gerar Assinatura</button>
+            </form>
+        </div>
+
+        <div class="card" style="padding: 0; overflow: hidden;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome da Loja</th>
+                        <th>Login (Usuário)</th>
+                        <th>Vencimento</th>
+                        <th style="text-align: right; padding-right: 30px;">Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-clientes">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const formCeo = document.getElementById('form-ceo');
+        const tabelaClientes = document.getElementById('tabela-clientes');
+        const alerta = document.getElementById('alerta-sistema');
+
+        // Variável para saber se estamos criando um novo ou editando um existente
+        let clienteEditandoIndex = null;
+
+        function mostrarAlerta(mensagem) {
+            alerta.textContent = mensagem;
+            alerta.style.display = 'block';
+            setTimeout(() => alerta.style.display = 'none', 4000);
+        }
+
+        function carregarClientes() {
+            const clientes = JSON.parse(localStorage.getItem('clientesSaaS')) || [];
+            tabelaClientes.innerHTML = '';
+
+            if (clientes.length === 0) {
+                tabelaClientes.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#64748b;">Nenhuma barbearia cadastrada ainda.</td></tr>';
+                return;
+            }
+
+            clientes.forEach((cliente, index) => {
+                const dataF = cliente.vencimento.split('-').reverse().join('/');
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="font-size: 15px; color: #64748b;"><b>#100${index + 1}</b></td>
+                    <td><strong style="color: var(--primary); font-size: 16px;">${cliente.nome}</strong></td>
+                    <td style="font-weight: 600; color: #475569;">${cliente.usuario}</td>
+                    <td><span class="badge">📅 ${dataF}</span></td>
+                    <td style="text-align: right; padding-right: 30px;">
+                        <button class="btn-edit" onclick="editarCliente(${index})">✏️ Editar</button>
+                        <button class="btn-reset" onclick="resetarSenha(${index})">🔄 Resetar Senha</button>
+                        <button class="btn-delete" onclick="deletarCliente(${index})">🗑️ Excluir</button>
+                    </td>
+                `;
+                tabelaClientes.appendChild(tr);
+            });
+        }
+
+        // FUNÇÃO DE EDITAR (Renoção ou correção de nome)
+        function editarCliente(index) {
+            const clientes = JSON.parse(localStorage.getItem('clientesSaaS')) || [];
+            const cliente = clientes[index];
+
+            // Joga os dados do cliente de volta pro formulário lá em cima
+            document.getElementById('nome_fantasia').value = cliente.nome;
+            document.getElementById('usuario').value = cliente.usuario;
+            document.getElementById('data_vencimento').value = cliente.vencimento;
+
+            clienteEditandoIndex = index; // Avisa o sistema que estamos editando
+
+            // Muda a cara do botão para o CEO saber que está editando
+            const btnSubmit = formCeo.querySelector('button[type="submit"]');
+            btnSubmit.innerHTML = '💾 Salvar Alterações';
+            btnSubmit.style.background = 'linear-gradient(135deg, #f59e0b, #d97706)'; // Fica Laranja
+
+            window.scrollTo(0, 0); // Rola a página para o topo
+        }
+
+        function resetarSenha(index) {
+            if (confirm('Tem certeza que deseja resetar a senha desta barbearia para 123456?')) {
+                const clientes = JSON.parse(localStorage.getItem('clientesSaaS')) || [];
+                clientes[index].senha = '123456';
+                localStorage.setItem('clientesSaaS', JSON.stringify(clientes));
+                mostrarAlerta('Senha resetada para 123456 com sucesso!');
+            }
+        }
+
+        formCeo.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const clientes = JSON.parse(localStorage.getItem('clientesSaaS')) || [];
+
+            if (clienteEditandoIndex !== null) {
+                // SE ESTIVER EDITANDO (Ex: Renovando a mensalidade)
+                clientes[clienteEditandoIndex].nome = document.getElementById('nome_fantasia').value;
+                clientes[clienteEditandoIndex].usuario = document.getElementById('usuario').value;
+                clientes[clienteEditandoIndex].vencimento = document.getElementById('data_vencimento').value;
+
+                localStorage.setItem('clientesSaaS', JSON.stringify(clientes));
+                mostrarAlerta('Dados atualizados com sucesso (Assinatura Renovada)!');
+
+                // Volta o botão ao normal
+                clienteEditandoIndex = null;
+                const btnSubmit = formCeo.querySelector('button[type="submit"]');
+                btnSubmit.innerHTML = '🚀 Gerar Assinatura';
+                btnSubmit.style.background = 'linear-gradient(135deg, var(--accent), #6366f1)';
+
+            } else {
+                // SE FOR UMA BARBEARIA NOVA
+                const novoCliente = {
+                    nome: document.getElementById('nome_fantasia').value,
+                    usuario: document.getElementById('usuario').value,
+                    vencimento: document.getElementById('data_vencimento').value,
+                    senha: '123456'
+                };
+                clientes.push(novoCliente);
+                localStorage.setItem('clientesSaaS', JSON.stringify(clientes));
+                mostrarAlerta('Nova barbearia ativada com sucesso!');
+            }
+
+            formCeo.reset();
+            carregarClientes();
+        });
+
+        function deletarCliente(index) {
+            if (confirm('CUIDADO EXTREMO: Isso vai apagar a barbearia do sistema. Confirma?')) {
+                const clientes = JSON.parse(localStorage.getItem('clientesSaaS')) || [];
+                clientes.splice(index, 1);
+                localStorage.setItem('clientesSaaS', JSON.stringify(clientes));
+                carregarClientes();
+                mostrarAlerta('Barbearia excluída do sistema.');
+            }
+        }
+
+        // Inicializa a tabela
+        carregarClientes();
+    </script>
+</body>
+
+</html>

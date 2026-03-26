@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Agende seu Horário</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body style="padding: 15px; background-color: #121212;">
+
+    <div class="container" style="max-width: 100%; padding: 0;">
+
+        <div style="text-align: center; margin-bottom: 25px; margin-top: 10px;">
+            <h1 style="font-size: 32px; margin: 0; color: var(--primary); letter-spacing: 1px;">✂️ BarberShop</h1>
+            <p style="color: #888; font-size: 15px; margin-top: 5px;">Reserve seu horário em segundos.</p>
+        </div>
+
+        <section class="card-principal"
+            style="padding: 25px 20px; border-radius: 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+            <form id="form-agendamento">
+
+                <div class="grupo-input">
+                    <label style="font-size: 13px; font-weight: bold; margin-bottom: 8px;">Seu Nome</label>
+                    <input type="text" id="nome" placeholder="Como podemos te chamar?" required
+                        style="font-size: 16px; padding: 16px; border-radius: 12px; border: 1px solid #333;">
+                </div>
+
+                <div class="grupo-input">
+                    <label style="font-size: 13px; font-weight: bold; margin-bottom: 8px;">Serviço Desejado</label>
+                    <select id="servico" required
+                        style="font-size: 16px; padding: 16px; border-radius: 12px; border: 1px solid #333;">
+                        <option value="">Carregando serviços...</option>
+                    </select>
+                </div>
+
+                <div class="grupo-input" id="div-outro-servico" style="display: none;">
+                    <label style="font-size: 13px; font-weight: bold; margin-bottom: 8px;">Qual seria o serviço?</label>
+                    <input type="text" id="outro-servico" placeholder="Digite o serviço"
+                        style="font-size: 16px; padding: 16px; border-radius: 12px; border: 1px solid #333;">
+                </div>
+
+                <div class="grupo-input">
+                    <label style="font-size: 13px; font-weight: bold; margin-bottom: 8px;">Com qual
+                        profissional?</label>
+                    <select id="escolha-barbeiro" required
+                        style="font-size: 16px; padding: 16px; border-radius: 12px; border: 1px solid #333;">
+                        <option value="">Carregando equipe...</option>
+                    </select>
+                </div>
+
+                <div style="display: flex; gap: 15px; margin-bottom: 25px;">
+                    <div class="grupo-input" style="flex: 1; margin-bottom: 0;">
+                        <label style="font-size: 13px; font-weight: bold; margin-bottom: 8px;">Data</label>
+                        <input type="date" id="data" required
+                            style="font-size: 16px; padding: 16px; border-radius: 12px; border: 1px solid #333;">
+                    </div>
+                    <div class="grupo-input" style="flex: 1; margin-bottom: 0;">
+                        <label style="font-size: 13px; font-weight: bold; margin-bottom: 8px;">Hora</label>
+                        <input type="time" id="hora" required
+                            style="font-size: 16px; padding: 16px; border-radius: 12px; border: 1px solid #333;">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-confirmar"
+                    style="width: 100%; padding: 20px; font-size: 18px; border-radius: 14px; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4); text-transform: uppercase; font-weight: 900;">
+                    🗓️ Confirmar Agendamento
+                </button>
+            </form>
+        </section>
+
+        <p style="text-align: center; font-size: 12px; color: #444; margin-top: 30px;">Tecnologia por BarberSaaS</p>
+    </div>
+
+    <div style="display:none;">
+        <div id="dashboard-faturamento"></div>
+        <div id="total-valor"></div>
+        <div id="lista-agendamentos"></div>
+        <form id="form-admin-servicos"></form>
+        <div id="lista-servicos-cadastrados"></div>
+        <select id="select-novo-servico"></select>
+        <div id="div-servico-personalizado"></div>
+        <input type="text" id="nome-servico-personalizado">
+        <input type="number" id="preco-novo-servico">
+        <form id="form-admin-barbeiros"></form>
+        <div id="lista-barbeiros-cadastrados"></div>
+        <input type="text" id="nome-barbeiro">
+        <input type="text" id="whatsapp-barbeiro">
+        <input type="text" id="horario-barbeiro">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

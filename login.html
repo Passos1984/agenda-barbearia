@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Login - BarberSaaS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body
+    style="background-color: #121212; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; padding: 20px; box-sizing: border-box;">
+
+    <div
+        style="background: #1a1a1a; padding: 40px 25px; border-radius: 20px; width: 100%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center;">
+
+        <h1 style="color: #d4af37; margin: 0 0 10px 0; font-size: 32px;">✂️ BarberSaaS</h1>
+        <p style="color: #888; font-size: 14px; margin-bottom: 30px;">Acesse o painel da sua barbearia</p>
+
+        <form id="form-login">
+            <div style="margin-bottom: 15px; text-align: left;">
+                <label
+                    style="color: #ccc; font-size: 12px; font-weight: bold; margin-bottom: 5px; display: block;">Usuário</label>
+                <input type="text" id="usuario-login" placeholder="Ex: barbearia.vip" required
+                    style="width: 100%; padding: 15px; border-radius: 10px; border: 1px solid #333; background: #252525; color: white; font-size: 16px; box-sizing: border-box;">
+            </div>
+
+            <div style="margin-bottom: 25px; text-align: left;">
+                <label
+                    style="color: #ccc; font-size: 12px; font-weight: bold; margin-bottom: 5px; display: block;">Senha</label>
+                <input type="password" id="senha-login" placeholder="******" required
+                    style="width: 100%; padding: 15px; border-radius: 10px; border: 1px solid #333; background: #252525; color: white; font-size: 16px; box-sizing: border-box;">
+            </div>
+
+            <button type="submit"
+                style="width: 100%; background: linear-gradient(135deg, #d4af37, #aa8a2e); color: black; font-weight: 900; font-size: 16px; padding: 15px; border-radius: 10px; border: none; cursor: pointer; text-transform: uppercase;">Entrar
+                no Sistema</button>
+        </form>
+
+        <p id="erro-login" style="color: #ef4444; font-size: 14px; margin-top: 15px; display: none;">Usuário ou senha
+            incorretos!</p>
+    </div>
+
+    <script>
+        document.getElementById('form-login').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const userDigitado = document.getElementById('usuario-login').value;
+            const senhaDigitada = document.getElementById('senha-login').value;
+            const erroMsg = document.getElementById('erro-login');
+
+            const clientes = JSON.parse(localStorage.getItem('clientesSaaS')) || [];
+            const clienteEncontrado = clientes.find(c => c.usuario === userDigitado);
+
+            if (clienteEncontrado) {
+                // Descobre se ele já tem uma senha própria ou se ainda é a padrão
+                const senhaCorreta = clienteEncontrado.senha ? clienteEncontrado.senha : '123456';
+
+                if (senhaDigitada === senhaCorreta) {
+                    if (senhaCorreta === '123456') {
+                        // É o primeiro acesso! Manda para a tela de trocar senha
+                        localStorage.setItem('usuarioTrocandoSenha', userDigitado);
+                        window.location.href = 'trocar-senha.html';
+                    } else {
+                        // Já tem senha própria, login aprovado!
+                        localStorage.setItem('barbeiroLogado', 'sim');
+                        window.location.href = 'admin.html';
+                        localStorage.setItem('usuarioLogado', userDigitado);
+                    }
+                } else {
+                    erroMsg.style.display = 'block'; // Senha errada
+                }
+            } else {
+                erroMsg.style.display = 'block'; // Usuário não existe
+            }
+        });
+    </script>
+</body>
+
+</html>

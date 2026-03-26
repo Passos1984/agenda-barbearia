@@ -1,0 +1,95 @@
+:root {
+    --bg: #0f0f0f;
+    --card: #1a1a1a;
+    --primary: #d4af37;
+    --text: #ffffff;
+    --success: #25d366;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container { width: 100%; max-width: 450px; }
+
+h1, h2 { color: var(--primary); text-align: center; text-transform: uppercase; letter-spacing: 2px; }
+
+.card-principal, .secao-lista, .card-admin {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.grupo-input { margin-bottom: 15px; }
+
+label { display: block; font-size: 12px; color: #888; margin-bottom: 5px; }
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: white;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.btn-confirmar { background: var(--primary); color: black; }
+.btn-admin { background: #333; color: var(--primary); border: 1px solid var(--primary); }
+
+#dashboard-faturamento {
+    background: linear-gradient(135deg, #d4af37, #aa8a2e);
+    color: black;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.card-agendamento {
+    background: #252525;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--primary);
+}
+
+.whatsapp-link {
+    display: block;
+    background: var(--success);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+ul { list-style: none; padding: 0; }
+li { 
+    background: #252525; 
+    padding: 10px; 
+    margin-bottom: 5px; 
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+}

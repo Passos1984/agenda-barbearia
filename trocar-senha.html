@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nova Senha - BarberSaaS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body
+    style="background-color: #121212; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; padding: 20px; box-sizing: border-box;">
+
+    <div
+        style="background: #1a1a1a; padding: 40px 25px; border-radius: 20px; width: 100%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center;">
+
+        <h2 style="color: var(--primary); margin-top: 0; font-size: 24px;">🔒 Nova Senha</h2>
+        <p style="color: #888; font-size: 14px; margin-bottom: 30px;">Por segurança, crie uma nova senha de acesso
+            definitiva.</p>
+
+        <form id="form-nova-senha">
+            <div style="margin-bottom: 15px; text-align: left;">
+                <label
+                    style="color: #ccc; font-size: 12px; font-weight: bold; margin-bottom: 5px; display: block;">Digite
+                    a nova senha</label>
+                <input type="password" id="senha1" placeholder="Mínimo 6 caracteres" required
+                    style="width: 100%; padding: 15px; border-radius: 10px; border: 1px solid #333; background: #252525; color: white; font-size: 16px; box-sizing: border-box;">
+            </div>
+
+            <div style="margin-bottom: 25px; text-align: left;">
+                <label
+                    style="color: #ccc; font-size: 12px; font-weight: bold; margin-bottom: 5px; display: block;">Confirme
+                    a senha</label>
+                <input type="password" id="senha2" placeholder="Repita a nova senha" required
+                    style="width: 100%; padding: 15px; border-radius: 10px; border: 1px solid #333; background: #252525; color: white; font-size: 16px; box-sizing: border-box;">
+            </div>
+
+            <button type="submit"
+                style="width: 100%; background: linear-gradient(135deg, #d4af37, #aa8a2e); color: black; font-weight: 900; font-size: 16px; padding: 15px; border-radius: 10px; border: none; cursor: pointer; text-transform: uppercase;">Salvar
+                e Entrar</button>
+        </form>
+
+        <p id="erro-senha" style="color: #ef4444; font-size: 14px; margin-top: 15px; display: none;">As senhas não
+            coincidem!</p>
+    </div>
+
+    <script>
+        // Verifica de qual usuário estamos trocando a senha
+        const usuarioPendente = localStorage.getItem('usuarioTrocandoSenha');
+        if (!usuarioPendente) {
+            window.location.href = 'login.html'; // Se tentar invadir a tela, volta pro login
+        }
+
+        document.getElementById('form-nova-senha').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const s1 = document.getElementById('senha1').value;
+            const s2 = document.getElementById('senha2').value;
+
+            // Validação de erro
+            if (s1 !== s2) {
+                document.getElementById('erro-senha').style.display = 'block';
+                return;
+            }
+
+            // Atualiza a senha no "banco de dados" (localStorage)
+            const clientes = JSON.parse(localStorage.getItem('clientesSaaS')) || [];
+            const index = clientes.findIndex(c => c.usuario === usuarioPendente);
+
+            if (index !== -1) {
+                clientes[index].senha = s1; // Substitui o 123456 pela senha nova
+                localStorage.setItem('clientesSaaS', JSON.stringify(clientes));
+
+                // Limpa a pendência e faz o login oficial no admin
+                localStorage.removeItem('usuarioTrocandoSenha');
+                localStorage.setItem('barbeiroLogado', 'sim');
+                localStorage.setItem('usuarioLogado', usuarioPendente);
+                alert('Senha atualizada com sucesso!');
+                window.location.href = 'admin.html';
+            }
+        });
+    </script>
+</body>
+
+</html>
